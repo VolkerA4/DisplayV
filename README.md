@@ -2,6 +2,8 @@
 
 A display settings widget for Xbox Game Bar, built on the same design as Audio V.
 
+<img src="docs/screenshot.png" alt="Display V widget in Xbox Game Bar" width="280">
+
 ## Features
 
 - **Display selector.** Picks the display the SDR, refresh rate and resolution controls apply to.
