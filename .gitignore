@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+AppPackages/
+BundleArtifacts/
+DisplayVHelper/obj/
+DisplayVHelper/bin/
+DisplayVHelper/out/
+dist/
+
+# Signing secrets: never commit the private key or its password
+signing/*.pfx
+signing/password.txt
+
+# IDE / user files
+.vs/
+.idea/
+*.user
+*.suo
+
+# Certification kit reports
+wack/

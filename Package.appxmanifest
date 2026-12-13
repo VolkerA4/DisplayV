@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap mp uap3 desktop desktop6 rescap">
+
+  <Identity Name="DisplayV" Publisher="CN=runni" Version="1.0.0.0" />
+  <mp:PhoneIdentity PhoneProductId="80d0eacf-5de2-4720-84e3-09f678ac9e24" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+
+  <Properties>
+    <DisplayName>Display V</DisplayName>
+    <PublisherDisplayName>runni</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <!-- Packaged full-trust processes normally get a private copy of HKCU writes. The helper must change
+         the real Auto HDR preference that Windows, Settings and Game Bar read. -->
+    <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="DisplayV.App">
+      <uap:VisualElements
+        DisplayName="Display V"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png"
+        Description="HDR, SDR brightness, refresh rate, resolution and projection controls"
+        BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+
+      <Extensions>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="ms-gamebarwidget" />
+        </uap:Extension>
+
+        <!-- In-process AppService the full-trust helper connects to. -->
+        <uap:Extension Category="windows.appService">
+          <uap3:AppService Name="DisplayVService" />
+        </uap:Extension>
+
+        <!-- Full-trust helper that does the display configuration calls UWP can't make. -->
+        <desktop:Extension Category="windows.fullTrustProcess" Executable="DisplayVHelper\DisplayVHelper.exe">
+          <desktop:FullTrustProcess>
+            <desktop:ParameterGroup GroupId="Display" Parameters="" />
+          </desktop:FullTrustProcess>
+        </desktop:Extension>
+
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="microsoft.gameBarUIExtension"
+                             Id="DisplayV"
+                             DisplayName="Display V"
+                             Description="HDR, SDR brightness, refresh rate, resolution and projection controls"
+                             PublicFolder="GameBar">
+            <uap3:Properties>
+              <GameBarWidget Type="Standard">
+                <HomeMenuVisible>true</HomeMenuVisible>
+                <PinningSupported>true</PinningSupported>                <Window>
+                  <Size>
+                    <Height>300</Height>
+                    <Width>316</Width>
+                    <MinHeight>56</MinHeight>
+                    <MinWidth>316</MinWidth>
+                    <MaxHeight>900</MaxHeight>
+                    <MaxWidth>800</MaxWidth>
+                  </Size>
+                  <ResizeSupported>
+                    <Horizontal>true</Horizontal>
+                    <Vertical>true</Vertical>
+                  </ResizeSupported>
+                </Window>
+              </GameBarWidget>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+</Package>

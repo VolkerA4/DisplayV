@@ -1,0 +1,132 @@
+<Page
+    x:Class="DisplayV.DisplayWidget"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Foreground="{ThemeResource WidgetText}">
+
+    <Grid Background="{ThemeResource WidgetBackground}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="12,12,12,12">
+        <!-- Three equal columns shared by every row, so the controls start where the Auto HDR tile does. -->
+        <Grid x:Name="ContentGrid" VerticalAlignment="Top" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Display the SDR, refresh rate and resolution rows apply to. -->
+            <TextBlock x:Name="DisplayLabel" Grid.Row="0" Text="Display" FontSize="14" VerticalAlignment="Center"/>
+            <ComboBox x:Name="DisplayCombo" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Stretch"
+                      MinHeight="32" CornerRadius="6" Background="Transparent" BorderThickness="1"
+                      BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
+                      DisplayMemberPath="Name" IsEnabled="False"
+                      SelectionChanged="DisplayCombo_SelectionChanged"/>
+
+            <!-- HDR switches. HDR applies to every display while All Displays is on, to the main display only while it is off. -->
+            <ToggleButton x:Name="HdrToggle" Grid.Row="1" Margin="0,12,0,0" Grid.Column="0" Content="HDR" Style="{StaticResource WidgetToggleStyle}"
+                          IsEnabled="False" Click="HdrToggle_Click"/>
+            <ToggleButton x:Name="AutoHdrToggle" Grid.Row="1" Margin="0,12,0,0" Grid.Column="1" Content="Auto HDR" Style="{StaticResource WidgetToggleStyle}"
+                          IsEnabled="False" Click="AutoHdrToggle_Click"/>
+            <ToggleButton x:Name="AllDisplaysToggle" Grid.Row="1" Margin="0,12,0,0" Grid.Column="2" Content="All Displays" Style="{StaticResource WidgetToggleStyle}"
+                          Click="AllDisplaysToggle_Click"/>
+
+            <!-- SDR content brightness (only meaningful while the selected display is in HDR). -->
+            <TextBlock x:Name="SdrLabel" Grid.Row="2" Margin="0,12,0,0" Text="SDR Bright." FontSize="14" VerticalAlignment="Center"/>
+            <Grid x:Name="SdrRow" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,12,0,0" ColumnSpacing="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="28"/>
+                </Grid.ColumnDefinitions>
+                <Grid Background="Transparent" PointerEntered="SliderHost_PointerEntered" PointerExited="SliderHost_PointerExited">
+                    <!-- No left inset (the style's 6px), so the track starts in line with the dropdowns. -->
+                    <Slider x:Name="SdrSlider" Style="{StaticResource WidgetSliderStyle}" Margin="0,0,10,0" IsThumbToolTipEnabled="False"
+                            Minimum="0" Maximum="100" StepFrequency="1" IsEnabled="False"
+                            VerticalAlignment="Center" ValueChanged="SdrSlider_ValueChanged"
+                            GotFocus="Slider_FocusChanged" LostFocus="Slider_FocusChanged">
+                        <Slider.Tag><x:Double>0</x:Double></Slider.Tag>
+                    </Slider>
+                </Grid>
+                <TextBlock x:Name="SdrValue" Grid.Column="1" Text="–" FontSize="14"
+                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Grid>
+
+            <TextBlock x:Name="ResolutionLabel" Grid.Row="3" Margin="0,12,0,0" Text="Resolution" FontSize="14" VerticalAlignment="Center"/>
+            <ComboBox x:Name="ResolutionCombo" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,12,0,0" HorizontalAlignment="Stretch"
+                      MinHeight="32" CornerRadius="6" Background="Transparent" BorderThickness="1"
+                      BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
+                      DisplayMemberPath="Label" IsEnabled="False"
+                      SelectionChanged="ResolutionCombo_SelectionChanged"/>
+
+            <TextBlock x:Name="RefreshLabel" Grid.Row="4" Margin="0,8,0,0" Text="Refresh Rate" FontSize="14" VerticalAlignment="Center"/>
+            <ComboBox x:Name="RefreshCombo" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0" HorizontalAlignment="Stretch"
+                      MinHeight="32" CornerRadius="6" Background="Transparent" BorderThickness="1"
+                      BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
+                      DisplayMemberPath="Label" IsEnabled="False"
+                      SelectionChanged="RefreshCombo_SelectionChanged"/>
+
+            <TextBlock x:Name="ScaleLabel" Grid.Row="5" Margin="0,8,0,0" Text="Scale" FontSize="14" VerticalAlignment="Center"/>
+            <ComboBox x:Name="ScaleCombo" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0" HorizontalAlignment="Stretch"
+                      MinHeight="32" CornerRadius="6" Background="Transparent" BorderThickness="1"
+                      BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
+                      DisplayMemberPath="Label" IsEnabled="False"
+                      SelectionChanged="ScaleCombo_SelectionChanged"/>
+
+            <TextBlock x:Name="ProjectionLabel" Grid.Row="6" Margin="0,8,0,0" Text="Projection" FontSize="14" VerticalAlignment="Center"/>
+            <ComboBox x:Name="ProjectionCombo" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0" HorizontalAlignment="Stretch"
+                      MinHeight="32" CornerRadius="6" Background="Transparent" BorderThickness="1"
+                      BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
+                      DisplayMemberPath="Label" IsEnabled="False"
+                      SelectionChanged="ProjectionCombo_SelectionChanged"/>
+
+            <TextBlock x:Name="EmptyHint" Grid.Row="7" Grid.ColumnSpan="3" FontSize="12" Opacity="0.6" TextWrapping="Wrap"
+                       Text="Everything is hidden. Open the widget settings to choose what to show." Visibility="Collapsed"/>
+
+            <TextBlock x:Name="StatusText" Grid.Row="8" Grid.ColumnSpan="3" Margin="0,8,0,0" FontSize="11" Opacity="0.6" TextWrapping="Wrap"
+                       Visibility="Collapsed"/>
+
+            <!-- Outside Game Bar there is no title-bar gear, so offer one here. -->
+            <Button x:Name="StandaloneSettingsButton" Grid.Row="9" Grid.Column="2" Margin="0,8,0,0" HorizontalAlignment="Right"
+                    Width="32" Height="32" Padding="0" CornerRadius="6" Background="Transparent" BorderThickness="0"
+                    Visibility="Collapsed" Click="SettingsButton_Click"
+                    AutomationProperties.Name="Settings">
+                <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE713;" FontSize="16"/>
+            </Button>
+        </Grid>
+        </ScrollViewer>
+
+        <!-- Settings: choose which controls the widget shows. Opened from Game Bar's settings gear. -->
+        <Grid x:Name="SettingsPanel" Background="{ThemeResource WidgetBackground}" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="12,12,12,0">
+                <StackPanel x:Name="SettingsList">
+                    <TextBlock Text="Show/Hide Elements" FontSize="14" FontWeight="Bold" Margin="0,4,0,12"/>
+                    <CheckBox x:Name="ShowDisplay" Content="Display" Tag="Display" Click="ShowOption_Click"/>
+                    <CheckBox x:Name="ShowHdrControls" Content="HDR Controls" Tag="HdrControls" Click="ShowOption_Click"/>
+                    <CheckBox x:Name="ShowSdr" Content="SDR Brightness" Tag="Sdr" Click="ShowOption_Click"/>
+                    <CheckBox x:Name="ShowResolution" Content="Resolution" Tag="Resolution" Click="ShowOption_Click"/>
+                    <CheckBox x:Name="ShowRefresh" Content="Refresh Rate" Tag="Refresh" Click="ShowOption_Click"/>
+                    <CheckBox x:Name="ShowScale" Content="Scale" Tag="Scale" Click="ShowOption_Click"/>
+                    <CheckBox x:Name="ShowProjection" Content="Projection Mode" Tag="Projection" Click="ShowOption_Click"/>
+                </StackPanel>
+            </ScrollViewer>
+            <!-- Nothing changes until Done (or the Game Bar gear closes the panel). -->
+            <Button x:Name="SettingsDoneButton" Grid.Row="1" Content="Done" Margin="12" HorizontalAlignment="Stretch" MinHeight="32" CornerRadius="6"
+                    Click="SettingsDone_Click"/>
+        </Grid>
+    </Grid>
+</Page>
