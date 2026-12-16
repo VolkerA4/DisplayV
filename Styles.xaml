@@ -803,6 +803,14 @@
     <!-- Device dropdown menu: same border as the selector, one grey highlight for hover and the current device. -->
     <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="{ThemeResource SystemBaseMediumLowColor}"/>
 
+    <!-- Dropdown items: long text ends in "…" so the menu never grows wider than the selector. -->
+    <DataTemplate x:Key="NameItemTemplate">
+        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+    </DataTemplate>
+    <DataTemplate x:Key="LabelItemTemplate">
+        <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+    </DataTemplate>
+
     <Style TargetType="ComboBoxItem">
         <Setter Property="Foreground" Value="{ThemeResource WidgetText}"/>
         <Setter Property="Background" Value="Transparent"/>
@@ -1223,6 +1231,7 @@
                                     <ScrollViewer x:Name="ScrollViewer"
                         Foreground="{ThemeResource ComboBoxDropDownForeground}"
                         MinWidth="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.DropDownContentMinWidth}"
+                        MaxWidth="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.DropDownContentMinWidth}"
                         VerticalSnapPointsType="OptionalSingle"
                         VerticalSnapPointsAlignment="Near"
                         HorizontalScrollMode="{TemplateBinding ScrollViewer.HorizontalScrollMode}"

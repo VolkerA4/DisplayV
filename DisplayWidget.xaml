@@ -31,7 +31,7 @@
             <ComboBox x:Name="DisplayCombo" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Stretch"
                       MinHeight="32" CornerRadius="6" Background="Transparent" BorderThickness="1"
                       BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
-                      DisplayMemberPath="Name" IsEnabled="False"
+                      ItemTemplate="{StaticResource NameItemTemplate}" IsEnabled="False"
                       SelectionChanged="DisplayCombo_SelectionChanged"/>
 
             <!-- HDR switches. HDR applies to every display while All Displays is on, to the main display only while it is off. -->
@@ -66,28 +66,28 @@
             <ComboBox x:Name="ResolutionCombo" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,12,0,0" HorizontalAlignment="Stretch"
                       MinHeight="32" CornerRadius="6" Background="Transparent" BorderThickness="1"
                       BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
-                      DisplayMemberPath="Label" IsEnabled="False"
+                      ItemTemplate="{StaticResource LabelItemTemplate}" IsEnabled="False"
                       SelectionChanged="ResolutionCombo_SelectionChanged"/>
 
             <TextBlock x:Name="RefreshLabel" Grid.Row="4" Margin="0,8,0,0" Text="Refresh Rate" FontSize="14" VerticalAlignment="Center"/>
             <ComboBox x:Name="RefreshCombo" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0" HorizontalAlignment="Stretch"
                       MinHeight="32" CornerRadius="6" Background="Transparent" BorderThickness="1"
                       BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
-                      DisplayMemberPath="Label" IsEnabled="False"
+                      ItemTemplate="{StaticResource LabelItemTemplate}" IsEnabled="False"
                       SelectionChanged="RefreshCombo_SelectionChanged"/>
 
             <TextBlock x:Name="ScaleLabel" Grid.Row="5" Margin="0,8,0,0" Text="Scale" FontSize="14" VerticalAlignment="Center"/>
             <ComboBox x:Name="ScaleCombo" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0" HorizontalAlignment="Stretch"
                       MinHeight="32" CornerRadius="6" Background="Transparent" BorderThickness="1"
                       BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
-                      DisplayMemberPath="Label" IsEnabled="False"
+                      ItemTemplate="{StaticResource LabelItemTemplate}" IsEnabled="False"
                       SelectionChanged="ScaleCombo_SelectionChanged"/>
 
             <TextBlock x:Name="ProjectionLabel" Grid.Row="6" Margin="0,8,0,0" Text="Projection" FontSize="14" VerticalAlignment="Center"/>
             <ComboBox x:Name="ProjectionCombo" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0" HorizontalAlignment="Stretch"
                       MinHeight="32" CornerRadius="6" Background="Transparent" BorderThickness="1"
                       BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
-                      DisplayMemberPath="Label" IsEnabled="False"
+                      ItemTemplate="{StaticResource LabelItemTemplate}" IsEnabled="False"
                       SelectionChanged="ProjectionCombo_SelectionChanged"/>
 
             <TextBlock x:Name="EmptyHint" Grid.Row="7" Grid.ColumnSpan="3" FontSize="12" Opacity="0.6" TextWrapping="Wrap"
